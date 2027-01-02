@@ -18,3 +18,15 @@ StackPilot itself requires Node.js 22 or 24. Other tools are optional to launch 
 A missing executable means it was not found through the current process PATH. It does not prove that an application or service is not installed elsewhere. A successful version command proves the executable responds; it does not validate every feature of that tool.
 
 Keep this table synchronized with the runtime checks and installer prerequisites when support changes.
+
+## Verification before changing support
+
+When adding or changing a supported runtime:
+
+1. Verify the minimum version against the actual command or package requirements.
+2. Check both executable discovery and version parsing.
+3. Cover missing, malformed, and unsupported version output.
+4. Keep optional tools from blocking unrelated workflows.
+5. Update the installer guidance and this matrix in the same change.
+
+Do not mark a runtime as supported based only on a successful version command; exercise the workflow that depends on it.
